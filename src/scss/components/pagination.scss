@@ -1,0 +1,88 @@
+// pagination
+.pagination {
+  ul {
+    display: flex;
+    justify-content: center;
+    column-gap: 24px;
+    li {
+
+      a {
+        width: 64px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: color .2s linear, border-color .2s linear, background-color .2s linear;  
+        font-size: 18px;
+        color: rgba($color: #060606, $alpha: .7);
+        @media (max-width: 991px) {
+          width: 36px;
+          height: 36px;
+        }
+
+        &:hover {
+          background-color: #fff;
+          color: var(--main-color);
+        }
+
+        &:active {
+          background-color: var(--orange);
+          color: #fff;
+        }
+      }
+
+      &.active {
+
+        a {
+          color: #fff;
+          pointer-events: none;
+          background-color: var(--green);
+        }
+      }
+    }
+  }
+}
+
+.pag-arrow {
+  transition: color .2s linear, border-color .2s linear, background-color .2s linear;
+  width: 44px;
+  gap: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  stroke: transparent;
+  fill: var(--grey3);
+  border-radius: 16px;
+  border-width: 1px;
+
+  a {
+    &:hover {
+      svg {
+        fill: var(--orange);
+      }
+    }
+
+    &:active {
+      background-color: var(--orange);
+
+      svg {
+        fill: #fff;
+      }
+    }
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+
+  }
+
+  &.pag-arrow-none {
+    fill: var(--grey1);
+    pointer-events: none;
+
+    a {
+      pointer-events: none;
+    }
+  }
+}

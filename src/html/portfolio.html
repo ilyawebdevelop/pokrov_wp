@@ -1,0 +1,41 @@
+<section class="portfolio sect-p bg--gray swiperW overflow-hidden">
+  <div class="container">
+
+    <div class="sectHead grid align-end">
+      <div class="col-xl-6">
+        <div class="sect-name color-black--25">[Кейсы]</div>
+      </div>
+      <div class="col-xl-6">
+        <h2 class="h2">
+          Показываем реальные
+          ситуации клиентов
+        </h2>
+      </div>
+    </div>
+
+    <div class="swiper portfolio-slider">
+      <div class="swiper-wrapper">
+
+        <div class="swiper-slide">
+          @@include('portfolio/card.html',{})
+        </div>
+
+        <div class="swiper-slide">
+          @@include('portfolio/card-2.html',{})
+        </div>
+
+        <div class="swiper-slide">
+          @@include('portfolio/card.html',{})
+        </div>
+
+      </div>
+      <button class="navArrow navArrowPrev" type="button">
+        <img src="@img/icons/slider-prev.svg" alt="icon">
+      </button>
+      <button class="navArrow navArrowNext" type="button">
+        <img src="@img/icons/slider-next.svg" alt="icon">
+      </button>
+    </div>
+
+  </div>
+</section>

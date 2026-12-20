@@ -1,0 +1,45 @@
+// Footer
+.footer {
+  background-color: #060606;
+
+  &T {
+    padding-top: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    @media(max-width: 991px) {
+      padding-top: 45px;
+      padding-bottom: 24px;
+    }
+  }
+
+  &B {
+    padding-top: 37px;
+    padding-bottom: 70px;
+
+    @media(max-width: 991px) {
+      padding-top: 24px;
+      padding-bottom: 32px;
+    }
+  }
+
+  &Address {
+    color: #fff;
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      row-gap: 10px;
+
+      @media(max-width: 1199px) {
+        row-gap: 6px;
+      }
+    }
+  }
+}
+
+.footerDevelop {
+  &:hover {
+    opacity: .85;
+  }
+}

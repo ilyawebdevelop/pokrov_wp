@@ -1,0 +1,251 @@
+.portfolio {
+  &-slider {
+    overflow: visible;
+
+    .navArrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+
+      &Prev {
+        left: -24px;
+
+        @media(max-width: 991px) {
+          left: -12px;
+        }
+      }
+
+      &Next {
+        right: -24px;
+
+        @media(max-width: 991px) {
+          right: -12px;
+        }
+      }
+    }
+  }
+  .swiper-slide {
+    height: auto;
+    @media(max-width: 575px){
+     width: 325px;
+    }
+    .portfolio-card{
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  &-card {
+    background: #fff;
+    padding: 40px 32px 32px;
+
+    @media(max-width: 1199px) {
+      padding: 20px;
+    }
+
+    &-num {
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 140%;
+      margin-bottom: 40px;
+
+      @media(max-width: 1199px) {
+        font-size: 14px;
+        color: rgba(6, 6, 0, 0.4);
+        margin-bottom: 16px;
+      }
+    }
+
+    &-title {
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 140%;
+      margin-bottom: 38px;
+
+      @media(max-width: 1199px) {
+        font-size: 20px;
+        margin-bottom: 16px;
+      }
+    }
+
+    &-block {
+      margin-bottom: 40px;
+
+      @media(max-width: 1199px) {
+        margin-bottom: 30px;
+      }
+
+      &-title {
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 110%;
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid #f5f5f5;
+
+        @media(max-width: 1199px) {
+          font-size: 14px;
+        }
+      }
+
+      .content {
+        color: rgba($color: #060606, $alpha: .7);
+        font-size: 15px;
+        line-height: 150%;
+      }
+    }
+
+    &-image {
+      display: flex;
+      width: 335px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      @media(max-width: 575px){
+        width: 100%;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        right: -20px;
+        top: 15px;
+        width: 250px;
+        height: calc(100% - 15px);
+        box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.08), 0 0 4px 0 rgba(0, 0, 0, 0.04);
+        background: #fff;
+        border-radius: 2px 2px 0 0;
+        opacity: .4;
+        @media(max-width: 575px){
+          width: 100%;
+        }
+      }
+
+      &:hover {
+        .eye {
+          background-color: var(--green);
+        }
+      }
+
+      &-wrap {
+        padding: 35px 0 0;
+        background: linear-gradient(0deg, #e7e7e7 0%, #fff 100%);
+        margin-bottom: 45px;
+
+        @media(max-width: 1199px) {
+          padding-top: 10px;
+          margin-bottom: 16px;
+        }
+      }
+
+      img {
+        width: 100%;
+        border-radius: 2px 2px 0 0;
+        height: 164px;
+        object-fit: cover;
+        position: relative;
+        z-index: 1;
+        @media(max-width: 991px){
+          height: 140px;
+        }
+      }
+
+      .eye {
+        position: absolute;
+        left: 0;
+        right: 0;
+        margin: auto;
+        bottom: 28px;
+        width: fit-content;
+        width: 64px;
+        height: 64px;
+        background-color: var(--black);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: background-color .2s linear;
+        z-index: 1;
+
+        @media(max-width: 1199px) {
+          bottom: unset;
+          top: 50%;
+          transform: translateY(-50%);
+        }
+        @media(max-width: 991px){
+          width: 48px;
+          height: 48px;
+        }
+
+        svg {
+          width: 24px;
+          height: 24px;
+          fill: #fff;
+          @media(max-width: 991px){
+            width: 20px;
+            height: 20px;
+          }
+        }
+      }
+    }
+
+    &-footer {
+      display: flex;
+      column-gap: 30px;
+      justify-content: space-between;
+      margin-top: auto;
+
+      @media(max-width: 1400px) {
+        flex-direction: column;
+        row-gap: 16px;
+      }
+    }
+
+    &-avatar {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      object-position: top;
+      @media(max-width: 991px){
+        width: 48px;
+        height: 48px;
+      }
+    }
+
+    &-person {
+      display: flex;
+      column-gap: 16px;
+      align-items: flex-end;
+
+      &-title {
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 140%;
+        margin-bottom: 2px;
+        @media(max-width: 991px){
+          font-size: 16px;
+        }
+      }
+
+      &-text {
+        font-size: 14px;
+        line-height: 140%;
+        color: rgba(6, 6, 6, 0.25);
+      }
+    }
+  }
+}
+
+.portfolio-col {
+  .portfolio-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    &-footer {
+      margin-top: auto;
+    }
+  }
+}

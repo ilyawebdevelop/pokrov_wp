@@ -1,0 +1,68 @@
+/* Hamburger Menu */
+.hamburger {
+  align-self: center;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 18px;
+  height: 14px;
+  min-width: 15px;
+  margin-right: 0;
+  cursor: pointer;
+  position: relative;
+  // transition: background 0.2s linear;  
+  display: none;
+  &:hover {
+    div {
+      background-color: #fff;
+    }
+    .meat {
+      width: 100%;
+    }
+  }
+  @media(max-width: 991px){
+    display: flex;
+  }
+}
+
+.hamburger div {
+  align-self: flex-start;
+  height: 2px;
+  width: 100%;
+  background: rgba($color: #fff, $alpha: .5);
+  border-radius: 10px;
+  transition: background-color .2s linear, transform .25s ease, opacity .25s ease;
+}
+
+.hamburger .meat {
+  width: 80%;
+  transition: width .2s linear, opacity .2s ease;
+}
+
+.top-bun.active,
+.meat.active,
+.bottom-bun.active {
+  opacity: 0;
+}
+
+// Крестик при открытом меню
+.hamburger.active {
+  div {
+    background-color: #fff;
+    opacity: 1;
+  }
+
+  .top-bun {
+    transform: translateY(9px) rotate(45deg);
+  }
+
+  .meat {
+    width: 100%;
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .bottom-bun {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+}
+

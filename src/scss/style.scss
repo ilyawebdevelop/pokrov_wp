@@ -1,0 +1,45 @@
+// стили для свайпера
+@import "../../node_modules/swiper/swiper-bundle.min";
+
+// fancybox
+@import './fancybox';
+
+// Базовые подключения
+@import 'vars';
+@import 'mixins';
+// @import 'fonts';
+@import 'reset';
+@import 'specifications';
+
+// Подключения компонентов страницы
+@import "./components/btn";
+@import "./components/burger";
+@import "./components/modal";
+@import "./components/tabs";
+@import "./components/pagination";
+@import "./components/grid";
+@import "./components/text";
+@import "./components/header";
+@import "./components/intro";
+@import "./components/vac";
+@import "./components/ways";
+@import "./components/help";
+@import "./components/solutions";
+@import "./components/why";
+@import "./components/steps";
+@import "./components/dir";
+@import "./components/team";
+@import "./components/portfolio";
+@import "./components/reviews";
+@import "./components/faq";
+@import "./components/consult";
+@import "./components/gal";
+@import "./components/media";
+@import "./components/think";
+@import "./components/doc";
+@import "./components/news";
+@import "./components/map";
+
+
+
+@import "./components/footer";

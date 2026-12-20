@@ -1,0 +1,336 @@
+// Утилиты flex-direction: .flex-{value} и .flex-{bp}-{value}
+$flexDirections: (
+  row: row,
+  column: column,
+  row-reverse: row-reverse,
+  column-reverse: column-reverse,
+);
+
+@each $name, $value in $flexDirections {
+  .flex-#{$name} {
+    flex-direction: $value;
+  }
+}
+
+@each $bp, $min in (sm: 576px, md: 768px, lg: 992px, xl: 1200px) {
+  @media (min-width: $min) {
+    @each $name, $value in $flexDirections {
+      .flex-#{$bp}-#{$name} {
+        flex-direction: $value;
+      }
+    }
+  }
+}
+
+.d-flex {
+  display: flex!important;
+}
+
+.d-block {
+  display: block!important;
+}
+
+.d-none {
+  display: none!important;
+}
+
+// Утилиты display с брейкпоинтами (mobile-first): .d-{bp}-{value}
+$displays: (
+  none: none,
+  block: block,
+  flex: flex,
+  inline: inline,
+  inline-block: inline-block,
+  inline-flex: inline-flex,
+  grid: grid,
+);
+
+@each $bp, $min in (sm: 576px, md: 768px, lg: 992px, xl: 1200px) {
+  @media (min-width: $min) {
+    @each $name, $value in $displays {
+      .d-#{$bp}-#{$name} {
+        display: $value!important;
+      }
+    }
+  }
+}
+
+// Утилиты justify-content и align-items: .justify-{value}, .align-{value}
+$justify: (
+  start: flex-start,
+  end: flex-end,
+  center: center,
+  between: space-between,
+  around: space-around,
+  evenly: space-evenly,
+);
+
+$align: (
+  start: flex-start,
+  end: flex-end,
+  center: center,
+  stretch: stretch,
+  baseline: baseline,
+);
+
+@each $name, $value in $justify {
+  .justify-#{$name} {
+    justify-content: $value;
+  }
+}
+
+@each $name, $value in $align {
+  .align-#{$name} {
+    align-items: $value;
+  }
+}
+
+@each $bp, $min in (sm: 576px, md: 768px, lg: 992px, xl: 1200px) {
+  @media (min-width: $min) {
+    @each $name, $value in $justify {
+      .justify-#{$bp}-#{$name} {
+        justify-content: $value;
+      }
+    }
+
+    @each $name, $value in $align {
+      .align-#{$bp}-#{$name} {
+        align-items: $value;
+      }
+    }
+  }
+}
+
+// Адаптивные фоллбэки брейкпоинт-колонок (планшет и мобилка)
+@media (max-width: 1199px) {
+  @for $i from 1 through 12 {
+    :where(.col-xl-#{$i}) {
+      grid-column: span 12;
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  @for $i from 1 through 12 {
+    :where(.col-lg-#{$i}) {
+      grid-column: span 12;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  @for $i from 1 through 12 {
+    :where(.col-md-#{$i}) {
+      grid-column: span 12;
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  @for $i from 1 through 12 {
+    :where(.col-sm-#{$i}) {
+      grid-column: span 12;
+    }
+  }
+}
+
+@for $i from 1 through 12 {
+  .col-#{$i} {
+    grid-column: span #{$i};
+  }
+}
+
+@each $bp, $min in (sm: 576px, md: 768px, lg: 992px, xl: 1200px) {
+  @media (min-width: $min) {
+    @for $i from 1 through 12 {
+      .col-#{$bp}-#{$i} {
+        grid-column: span #{$i};
+      }
+    }
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+
+  &.row-gap-70 {
+    row-gap: 70px;
+  }
+
+  &.gap-0 {
+    gap: 0;
+  }
+  &.row-gap-lg-20 {
+    @media(max-width: 991px){
+      row-gap: 20px;
+    }
+  }
+  &.column-gap-lg-12 {
+    @media(max-width: 991px){
+     column-gap: 12px; 
+    }
+  }
+  &.gap-lg-12 {
+    gap: 12px;
+  }
+}
+
+.gap-10 {
+  gap: 10px;
+
+  &.gap-xxl-6 {
+    @media(max-width: 1199px) {
+      gap: 6px;
+    }
+  }
+}
+
+.gap-24 {
+  gap: 24px;
+}
+
+.gap-20 {
+  gap: 20px;
+}
+
+.gap-6 {
+  gap: 6px;
+}
+
+.gap-7 {
+  gap: 7px;
+}
+
+.gap-2 {
+  gap: 8px;
+}
+
+.gap-lg-12 {
+  @media(max-width: 991px){
+    gap: 12px;
+  }
+}
+
+.mb-10 {
+  margin-bottom: 10px;
+}
+
+.mb-12 {
+  margin-bottom: 12px;
+}
+
+.mb-15 {
+  margin-bottom: 15px;
+}
+
+.mb-18 {
+  margin-bottom: 18px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.mb-24 {
+  margin-bottom: 24px;
+}
+
+.mb-30 {
+  margin-bottom: 30px;
+}
+
+.mb-35 {
+  margin-bottom: 35px;
+}
+
+.mb-45 {
+  margin-bottom: 45px;
+}
+
+.mb-60 {
+  margin-bottom: 60px;
+}
+
+.mb-85 {
+  margin-bottom: 85px;
+}
+
+.mb-95 {
+  margin-bottom: 95px;
+}
+
+.mb-150 {
+  margin-bottom: 150px;
+}
+
+.mb-220 {
+  margin-bottom: 220px;
+}
+.mb-xl-20 {
+  @media(max-width: 1199px){
+    margin-bottom: 20px;
+  }
+}
+.mb-lg-24 {
+  @media(max-width: 991px){
+    margin-bottom: 24px;
+  }
+}
+.mb-lg-16 {
+  @media(max-width: 991px){
+    margin-bottom: 16px;
+  }
+}
+.mb-lg-9 {
+  @media(max-width: 991px){
+    margin-bottom: 9px;
+  }
+}
+.mb-lg-5 {
+  @media(max-width: 991px) {
+    margin-bottom: 5px;
+  }
+}
+.mb-sm-0 {
+  @media(max-width: 575px){
+    margin-bottom: 0;
+  }
+}
+
+.mt-45 {
+  margin-top: 45px;
+}
+
+.mt-150 {
+  margin-top: 150px;
+}
+
+.relative {
+  position: relative;
+}
+
+.z-1 {
+  z-index: 1;
+}
+
+.p-8 {
+  padding: 8px;
+}
+
+.p-24 {
+  padding: 24px;
+}
+
+.p-32 {
+  padding: 32px;
+}
+.p-lg-24 {
+  padding: 24px;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}

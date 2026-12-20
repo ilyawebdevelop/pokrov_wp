@@ -1,0 +1,283 @@
+.why {
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  padding-top: 700px;
+
+  @media(max-width: 1400px) {
+    padding-top: 600px;
+  }
+
+  .intro-title {
+    max-width: 510px;
+  }
+
+  &-card {
+    min-height: 345px;
+    padding: 28px 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    &-icon {
+      margin-bottom: 105px;
+      width: 24px;
+      height: 24px;
+    }
+
+    &-title {
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 115%;
+      margin-bottom: 13px;
+      max-width: 250px;
+
+      @media(max-width: 991px) {
+        font-size: 28px;
+        max-width: 280px;
+      }
+    }
+
+    &-descr {
+      font-weight: 500;
+      font-size: 18px;
+      line-height: 150%;
+    }
+  }
+
+}
+
+.why-bgSm {
+  display: none;
+}
+
+// Адаптив why
+@media (max-width: 1199px) {
+  .why {
+    position: relative;
+    padding-top: 100px;
+    padding-bottom: 100px;
+    background-color: #a1a1a1;
+    background-size: 100% auto;
+    background-position: center 300px;
+    background-repeat: no-repeat;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: calc(300px + 70px);
+      background: linear-gradient(180deg, #e0e0e0 0%, #e0e0e0 calc(100% - 70px), rgba(224, 224, 224, 0) 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: calc(230px + 88.3vw);
+      left: 0;
+      width: 100%;
+      height: 70px;
+      background: linear-gradient(180deg, rgba(161, 161, 161, 0) 0%, #a1a1a1 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    >.container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .sect-name {
+      color: rgba(6, 6, 6, 0.4);
+      font-size: 14px;
+      line-height: 120%;
+
+      &.mb-45 {
+        margin-bottom: 24px;
+      }
+    }
+
+    .intro-title {
+      color: #060606;
+    }
+
+    .sect-cards-mb {
+      margin-bottom: 0;
+
+      >div:not(:has(*)) {
+        display: none;
+      }
+
+      >div:has(.sect-name) {
+        margin-bottom: calc(88.3vw - 64px);
+      }
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .why {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    background-position: center 250px;
+
+    &::before {
+      height: calc(250px + 70px);
+    }
+
+    &::after {
+      top: calc(180px + 88.3vw);
+    }
+
+    .intro-title {
+      max-width: 280px;
+    }
+
+    .grid {
+      gap: 16px;
+    }
+
+    .sect-cards-mb>div:has(.sect-name) {
+      margin-bottom: calc(88.3vw - 86px);
+    }
+
+    .why-card {
+      min-height: 350px;
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .why {
+    background-size: 145% auto;
+    background-position: 73% 240px;
+
+    &::before {
+      height: calc(240px + 70px);
+    }
+
+    &::after {
+      top: calc(170px + 128.1vw);
+    }
+
+    .container {
+      padding: 0 16px;
+    }
+
+    .grid {
+      gap: 12px;
+    }
+
+    .sect-cards-mb>div:has(.sect-name) {
+      margin-bottom: calc(128.1vw - 92px);
+    }
+  }
+
+  .why:has(.why-bgSm) {
+    background-image: none !important;
+
+    &::before,
+    &::after {
+      z-index: 1;
+    }
+
+    >.container {
+      z-index: 2;
+    }
+
+    .why-bgSm {
+      display: block;
+      position: absolute;
+      top: 220px;
+      left: 0;
+      width: 100%;
+      height: auto;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    &::before {
+      height: calc(220px + 70px);
+    }
+
+    &::after {
+      top: calc(150px + 141.1vw);
+    }
+
+    .sect-cards-mb>div:has(.sect-name) {
+      margin-bottom: calc(141.1vw - 131px);
+    }
+  }
+}
+
+.bankrot-why {
+  @media(max-width: 1199px) {
+    padding-top: 250px;
+    background-image: none !important;
+    background-color: #e0e0e0;
+  }
+
+  @media(max-width: 991px) {
+    padding-top: 65px;
+  }
+
+  @media(max-width: 575px) {
+    overflow: hidden;
+  }
+
+  &::before {
+    @media(max-width: 1199px) {
+      display: none;
+    }
+  }
+
+  &::after {
+    @media(max-width: 1199px) {
+      display: none;
+    }
+  }
+
+  .sect-cards-mb>div:has(.sect-name) {
+    @media(max-width: 1199px) {
+      margin-bottom: 0;
+    }
+  }
+
+  .sectImageSm {
+    @media(max-width: 575px) {
+      min-width: calc(100% + 30px);
+      grid-column: 12 span;
+      margin-left: -15px;
+      margin-right: -15px;
+      margin-bottom: -125px;
+    }
+  }
+}
+
+.bankrot-why-content {
+  @media(max-width: 575px){
+    position: relative;
+  }
+  &>* {
+    @media(max-width: 575px){
+      position: relative;
+    }
+  }
+  &::before {
+    @media(max-width: 575px) {
+      position: absolute;
+      content: '';
+      width: 700px;
+      left: -100px;
+      bottom: -70px;
+      height: 85px;
+      background: linear-gradient(180deg, rgba(224, 224, 224, 0) 0%, #e0e0e0 75%);
+      transform: rotate(180deg);
+    }
+  }
+}

@@ -1,0 +1,18 @@
+markdown
+# Правила проекта (Gulp + WordPress + Carbon Fields)
+
+## Общий стек
+- Верстка: семантический HTML5, SCSS (методология БЭМ в стиле camelCase), например: `.heroSection`, `.heroTitle`, `.heroTitleActive`, чистый JavaScript (ES6+, без jQuery).
+- Сборка: Gulp. Не меняй структуру папок и конфиг gulpfile.js без прямой просьбы.
+- CMS: WordPress (свежая версия), плагин Carbon Fields v3.
+
+## Правила для WordPress и Carbon Fields
+- Используй ТОЛЬКО функции Carbon Fields (`carbon_get_post_meta`, `carbon_get_theme_option`, `carbon_get_term_meta` и т.д.). Никогда не используй функции ACF (`get_field`).
+- При создании новых полей в PHP сразу регистрируй их через `Container::make(...)` и `Field::make(...)`.
+- Всегда экранируй вывод данных в шаблонах: `esc_html()`, `esc_url()`, `esc_attr()`, `wp_kses_post()`.
+- Для картинок из Carbon Fields (если хранится ID) используй `wp_get_attachment_image_url()` или `wp_get_attachment_image()`.
+- Все тексты, которые могут переводиться, оборачивай в функции локализации (`__()`, `_e()`).
+
+## Стиль работы
+- Перед тем как менять код в нескольких файлах, кратко опиши план действий.
+- Сохраняй существующее форматирование и отступы в файлах.

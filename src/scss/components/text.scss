@@ -1,0 +1,135 @@
+.text--white {
+  color: #fff;
+  &.text--white-lg-70 {
+    @media(max-width: 991px){
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+}
+.text-center {
+  text-align: center;
+}
+a.text--white:hover {
+  color: rgba($color: #fff, $alpha: .7);
+}
+
+.text--white-70 {
+  color: rgba($color: #fff, $alpha: .7);
+}
+
+.color-black--70 {
+  color: rgba($color: #060606, $alpha: .7);
+}
+.color-black--50 {
+  color: rgba($color: #060606, $alpha: .50);
+}
+.color-black--25 {
+  color: rgba($color: #060606, $alpha: .25);
+}
+.text--white-75 {
+  color: rgba($color: #fff, $alpha: .75);
+}
+.text--white-25 {
+  color: rgba($color: #fff, $alpha: .25);
+}
+
+.text--white-50 {
+  color: rgba($color: #fff, $alpha: .5);
+}
+.color--red {
+  color: #da1616;
+}
+.color--green {
+  color: var(--green);
+}
+a.hover-green {
+  &:hover {
+    color: var(--green);
+  }
+}
+.text-2b {
+  color: #2b2b2b;
+}
+.fz-14 {
+  font-size: 14px;
+  line-height: normal;
+}
+.fz-16 {
+  font-size: 16px;
+  line-height: normal;
+}
+
+.fz-18 {
+  font-size: 18px;
+  line-height: 140%;
+}
+
+.fz-22 {
+  font-size: 22px;
+  line-height: 140%;
+
+  @media(max-width: 1199px) {
+    font-size: 20px;
+  }
+
+  @media(max-width: 991px) {
+    font-size: 16px;
+  }
+}
+
+.fz-24 {
+  font-size: 24px;
+  line-height: 140%;
+
+  @media(max-width: 1199px) {
+    font-size: 20px;
+  }
+
+  @media(max-width: 991px) {
+    font-size: 18px;
+  }
+}
+
+.fz-32 {
+  font-size: 32px;
+  line-height: normal;
+}
+.fz-92 {
+  font-size: 92px;
+  line-height: 100%;
+  .fz-32 {
+    font-size: 32px;
+    line-height: normal;
+    margin-left: 5px;
+  }
+}
+.fz-xxl-16 {
+  @media(max-width: 1400px){
+    font-size: 16px;
+  }
+}
+.fz-lg-16 {
+  @media(max-width: 991px){
+    font-size: 16px;
+  }
+}
+.fz-lg-14{
+  @media(max-width: 991px){
+    font-size: 14px;
+  }
+}
+.fz-lg-22 {
+  @media(max-width: 991px){
+    font-size: 22px;
+  }
+}
+.fz-lg-20 {
+  @media(max-width: 991px){
+    font-size: 20px;
+  }
+}
+.fz-lg-64 {
+  @media(max-width: 991px){
+    font-size: 64px;
+  }
+}

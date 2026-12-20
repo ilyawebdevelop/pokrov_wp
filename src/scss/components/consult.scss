@@ -1,0 +1,262 @@
+.consult {
+  padding-top: 550px;
+
+  @media(max-width: 991px) {
+    background: var(--black);
+  }
+
+  @media(max-width: 1500px) {
+    padding-top: 300px;
+  }
+
+  .container {
+    z-index: 2;
+  }
+
+  .sectImage {
+    @include small-tablet {
+      height: 100%;
+      width: 100%;
+      position: unset;
+    }
+  }
+
+  &::before {
+    content: '';
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(0deg, #060606 0%, rgba(6, 6, 6, 0) 100%);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+  }
+
+  .h2 {
+    font-size: 56px;
+    line-height: 130%;
+
+    @media(max-width: 1400px) {
+      font-size: 42px;
+    }
+  }
+
+  &Descr {
+    max-width: 590px;
+    margin-bottom: 80px;
+
+    @media(max-width: 1199px) {
+      margin-bottom: 24px;
+    }
+  }
+
+  &Form {
+    padding: 32px;
+    background: #fff;
+    max-width: 465px;
+    margin-left: auto;
+  }
+}
+
+.consultSocials {
+  display: flex;
+  align-items: center;
+  column-gap: 70px;
+
+  @media(max-width: 1199px) {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 16px;
+  }
+
+  ul {
+    display: flex;
+    column-gap: 12px;
+
+    li {
+      &:first-child {
+        a {
+          svg {
+            width: 24px;
+            height: 23px;
+          }
+        }
+      }
+
+      a {
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+
+        &:hover {
+          background-color: #bb9460;
+
+          svg {
+            fill: #fff;
+          }
+        }
+
+        svg {
+          width: 30px;
+          height: 30px;
+          fill: #000;
+        }
+      }
+    }
+  }
+
+}
+
+.consultPhone {
+  color: #fff;
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 130%;
+  transition: color .2s linear;
+
+  &:hover {
+    color: rgba($color: #fff, $alpha: .7);
+  }
+}
+
+@include high-tablet {
+  .consult {
+    padding-top: 320px;
+    padding-bottom: 60px;
+
+    .sectImage {
+      object-position: center top;
+    }
+
+    .grid {
+      row-gap: 24px;
+    }
+
+    .sect-name {
+      margin-bottom: 24px;
+    }
+
+    .h2 {
+      font-size: 32px;
+      line-height: 130%;
+      max-width: 500px;
+    }
+
+    &Descr {
+      margin-bottom: 24px;
+      font-size: 16px;
+      line-height: 150%;
+      max-width: 400px;
+    }
+
+    &Form {
+      width: 100%;
+      max-width: 465px;
+      margin-left: 0;
+      padding: 20px;
+
+      .inputW {
+        margin-bottom: 12px;
+      }
+
+      .formInput {
+        padding-left: 16px;
+        font-size: 16px;
+      }
+
+      .agreement {
+        margin-bottom: 16px;
+
+        .rect {
+          width: 28px;
+          height: 28px;
+          background-size: 12px;
+        }
+      }
+
+      .button {
+        height: 56px;
+        padding: 0 20px;
+        column-gap: 12px;
+        font-size: 16px;
+
+        svg {
+          width: 24px;
+          height: 24px;
+        }
+      }
+    }
+  }
+
+  .consultSocials {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 24px;
+
+    ul {
+      column-gap: 12px;
+
+      li {
+        a {
+          width: 56px;
+          height: 56px;
+
+          svg {
+            width: 24px;
+            height: 24px;
+          }
+        }
+
+        &:first-child {
+          a {
+            svg {
+              width: 20px;
+              height: 19px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .consultPhone {
+    font-size: 24px;
+  }
+}
+@include small-tablet {
+  .consultForm {
+    max-width: 100%;
+  }
+  .consult {
+    padding-top: 80vw;
+  }
+}
+@include mobile {
+  .consult {
+    .container {
+      padding: 0 16px;
+    }
+  }
+}
+.sectImageWrap {
+  @media(max-width: 767px){
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+  }
+  &::before {
+    @media(max-width: 767px){
+      content: '';
+      bottom: 0;
+      position: absolute;
+      width: 100%;
+      height: 225px;
+      background: linear-gradient(180deg, rgba(6, 6, 6, 0) 0%, #060606 75%);
+    }
+  }
+}

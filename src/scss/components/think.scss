@@ -1,0 +1,89 @@
+.think {
+  overflow: hidden;
+
+  .h2 {
+    max-width: 700px;
+  }
+
+  &Slider {
+    overflow: visible;
+
+    .navArrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+
+      &Prev {
+        left: -24px;
+
+        @media(max-width: 991px) {
+          left: -12px;
+        }
+      }
+
+      &Next {
+        right: -24px;
+
+        @media(max-width: 991px) {
+          right: -12px;
+        }
+      }
+    }
+  }
+
+  &Slide {
+    background-color: #fff;
+    padding: 40px 32px 32px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+
+    @media(max-width: 575px) {
+      width: calc(100% - 40px);
+      padding: 20px;
+    }
+
+    &Logo {
+      width: 113px;
+      margin-bottom: 32px;
+      @media(max-width: 991px){
+        margin-bottom: 16px;
+      }
+    }
+
+    &Title {
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 140%;
+      margin-bottom: 16px;
+      display: block;
+
+      &:hover {
+        color: var(--green);
+      }
+    }
+
+    &Descr {
+      font-size: 16px;
+      line-height: 140%;
+      color: rgba(6, 6, 6, 0.7);
+      margin-bottom: 16px;
+    }
+
+    &Link {
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 140%;
+      text-decoration: underline;
+      text-decoration-skip-ink: none;
+      text-underline-offset: 2px;
+      margin-top: auto;
+
+      &:hover {
+        text-decoration: underline;
+        color: var(--green);
+      }
+    }
+  }
+}

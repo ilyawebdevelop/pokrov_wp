@@ -1,0 +1,26 @@
+.about-media-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  @media(max-width: 575px){
+    gap: 8px;
+  }
+}
+.about-media-logo{
+  grid-column: 2 span;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  @media(max-width: 991px){
+    grid-column: 3 span;
+  }
+  @media(max-width: 767px){
+    grid-column: 4 span;
+  }
+  @media(max-width: 575px){
+    grid-column: 6 span;
+    background-color: #f5f5f5;
+    padding: 30px 35px;
+  }
+}

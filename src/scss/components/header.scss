@@ -1,0 +1,362 @@
+// Header
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding-top: 14px;
+  z-index: 1;
+
+  &T {
+    margin-bottom: 45px;
+    @media(max-width: 1500px){
+      margin-bottom: 20px;
+    }
+  }
+
+  &B {
+    &W {
+      display: flex;
+      column-gap: 30px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    &L {
+      display: flex;
+      align-items: center;
+      column-gap: 20px;
+      flex: 1;
+    }
+    &R {
+      display: flex;
+      column-gap: 40px;
+      @media(max-width: 991px){
+        margin-right: auto;
+      }
+    }
+  }
+
+  &Nav {
+    display: flex;
+    flex: 1;
+
+    &Inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      column-gap: 30px;
+
+      &>ul {
+        display: flex;
+        column-gap: 35px;
+        @media(max-width: 1199px){
+          column-gap: 30px;
+        }
+        @media(max-width: 991px){
+          margin-right: auto;
+        }
+
+        &>li {
+          &>a {
+            font-weight: 600;
+            font-size: 15px;
+            text-transform: uppercase;
+            color: rgba($color: #fff, $alpha: .5);
+            @media(max-width: 1199px){
+              font-size: 14px;
+            }
+
+            &:hover {
+              color: #fff;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &Phone {
+    font-weight: 600;
+    font-size: 15px;
+    text-transform: uppercase;
+    color: #fff;
+    border-bottom: 2px solid transparent;
+    transition: border-color .2s linear;
+    &:hover {
+      border-color: #01625F;
+    }
+  }
+  &--black {
+    .headerNavInner > ul > li > a {
+      color: rgba($color: #060606, $alpha: .5);
+      &:hover {
+        color: #060606;
+      }
+    }
+    .headerConsBtn {
+      color: var(--main-color);
+      svg {
+        fill: var(--main-color);
+      }
+    }
+    .headerPhone {
+      color: var(--main-color);    
+    }
+    .hamburger {
+      div {
+        background-color: rgba($color: #060606, $alpha: .5);
+      }
+    }
+  }
+  &--pb {
+    padding-bottom: 45px;
+    @media(max-width: 991px){
+      padding-bottom: 16px;
+      padding-top: 16px;
+    }
+  }
+}
+
+// Адаптив шапки
+@media (max-width: 1199px) {
+  .header {
+    &Nav {
+      &Inner > ul {
+        column-gap: 24px;
+      }
+    }
+
+    &B {
+      &R {
+        column-gap: 24px;
+      }
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .header {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    &T,
+    &B {
+      grid-area: 1 / 1;
+    }
+
+    &T {
+      margin-bottom: 0;
+      align-self: center;
+      position: relative;
+      z-index: 102;
+    }
+
+    &B {
+      align-self: center;
+      position: static;
+
+      &W {
+        justify-content: flex-end;
+      }
+
+      &L {
+        justify-content: flex-end;
+        flex: 0 1 auto;
+      }
+
+      &R {
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: 18px;
+        column-gap: 0;
+        margin-top: auto;
+        padding-top: 24px;
+      }
+    }
+
+    &Logo {
+      display: flex;
+
+      img {
+        display: block;
+        height: 40px;
+        width: auto;
+      }
+    }
+
+    &Nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      background-color: #060606;
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-15px);
+      pointer-events: none;
+      transition: opacity .3s ease, transform .3s ease, visibility .3s;
+
+      &Inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: 100%;
+        margin: 0 auto;
+        padding: 110px 15px 32px;
+
+        & > ul {
+          flex-direction: column;
+          row-gap: 10px;
+          column-gap: 0;
+          flex-shrink: 0;
+
+          & > li > a {
+            display: inline-block;
+            padding: 6px 0;
+            font-size: 17px;
+            line-height: 130%;
+            color: rgba($color: #fff, $alpha: .8);
+
+            &:hover {
+              color: #fff;
+            }
+          }
+        }
+
+        @media (min-width: 575.98px) {
+          max-width: 540px;
+          padding-left: 0;
+          padding-right: 0;
+        }
+
+        @media (min-width: 767.98px) {
+          max-width: 720px;
+        }
+      }
+    }
+
+    &Phone {
+      font-size: 18px;
+    }
+
+    &ConsBtn {
+      font-size: 16px;
+    }
+
+    &.menu-open {
+      z-index: 50;
+
+      .headerNav {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+      }
+    }
+
+    &--black {
+      .headerNavInner > ul > li > a {
+        color: rgba($color: #fff, $alpha: .8);
+
+        &:hover {
+          color: #fff;
+        }
+      }
+
+      .headerPhone {
+        color: #fff;
+      }
+
+      .headerConsBtn {
+        color: #fff;
+
+        svg {
+          fill: #fff;
+        }
+      }
+
+      &.menu-open {
+        .hamburger div {
+          background-color: #fff;
+        }
+
+        .headerLogo img {
+          filter: brightness(0) invert(1);
+        }
+      }
+    }
+  }
+
+  .hamburger {
+    position: relative;
+    z-index: 102;
+    width: 28px;
+    height: 20px;
+    margin-left: auto;
+  }
+
+  @media (max-height: 480px) {
+    .header {
+      &NavInner {
+        padding-top: 80px;
+        padding-bottom: 24px;
+      }
+
+      &NavInner > ul {
+        row-gap: 4px;
+
+        & > li > a {
+          font-size: 18px;
+          padding: 4px 0;
+        }
+      }
+
+      &B &R {
+        row-gap: 12px;
+        padding-top: 16px;
+      }
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .header {
+    &Logo {
+      img {
+        height: 36px;
+      }
+    }
+
+    &NavInner {
+      padding-left: 15px;
+      padding-right: 15px;
+      padding-top: 100px;
+    }
+  }
+
+  .hamburger {
+    width: 26px;
+    height: 18px;
+
+    &.active {
+      .top-bun {
+        transform: translateY(8px) rotate(45deg);
+      }
+
+      .bottom-bun {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+    }
+  }
+}

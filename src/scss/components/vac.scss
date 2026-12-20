@@ -1,0 +1,358 @@
+// Vacancies intro
+.intro-vacancies {
+  background-color: #8a8a8a;
+  min-height: 100vh;
+  padding-top: 230px;
+  padding-bottom: 90px;
+  overflow: hidden;
+
+  @media(max-width: 991px) {
+    min-height: unset;
+  }
+
+  .sectImage {
+    object-position: top center;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+
+    &::before {
+      @media(max-width: 575px) {
+        content: '';
+        position: absolute;
+        width: 100%;
+        left: 0;
+        height: 100px;
+        bottom: -40px;
+        background: linear-gradient(360deg, rgba(139, 139, 139, 0) 0%, #8b8b8b 100%);
+
+      }
+    }
+  }
+
+  .sectImageSm {
+    @media(max-width: 575px) {
+      width: 100%;
+      margin-top: -60px;
+    }
+  }
+  .button {
+    @media(max-width: 991px){
+      height: 64px;
+    }
+  }
+}
+
+.vac-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  row-gap: 150px;
+  min-height: calc(100vh - 320px);
+
+  @media(max-width: 1400px) {
+    row-gap: 100px;
+    min-height: calc(100vh - 390px);
+  }
+
+  @media(max-width: 575px) {
+    position: relative;
+    z-index: 1;
+  }
+
+  &-title {
+    max-width: 780px;
+    margin-bottom: 28px;
+
+    @media(max-width: 1199px) {
+      max-width: 500px;
+    }
+  }
+
+  &-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 690px;
+
+    @media(max-width: 991px) {
+      flex-direction: column;
+      width: fit-content;
+      display: none;
+    }
+
+    @media(max-width: 767px) {
+      display: none;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 6px 16px;
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 120%;
+    }
+  }
+
+  &-bottom {
+    max-width: 700px;
+  }
+
+  &-descr {
+    color: #fff;
+    font-size: 24px;
+    line-height: 140%;
+    font-weight: 500;
+    margin-bottom: 50px;
+
+    @media(max-width: 991px) {
+      max-width: 400px;
+    }
+  }
+
+  &-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  &-btn--ghost {
+    background-color: rgba(255, 255, 255, .25);
+    color: #fff;
+
+    svg {
+      fill: #fff;
+      stroke: transparent;
+    }
+
+    &:hover {
+      background-color: #fff;
+      color: var(--black);
+
+      svg {
+        fill: var(--black);
+      }
+    }
+  }
+}
+
+@include big-desktop {
+  .intro-vacancies {
+    padding-top: 210px;
+  }
+
+  .vac-intro-title {
+    font-size: 48px;
+  }
+}
+
+@include high-desktop {
+  .intro-vacancies {
+    padding-top: 190px;
+    padding-bottom: 70px;
+  }
+
+  .vac-intro {
+    min-height: calc(100vh - 260px);
+
+    &-title {
+      font-size: 42px;
+    }
+  }
+}
+
+@include high-tablet {
+  .intro-vacancies {
+    min-height: unset;
+    padding-top: 160px;
+    padding-bottom: 70px;
+  }
+
+  .vac-intro {
+    min-height: 0;
+    row-gap: 0px;
+
+    &-title {
+      font-size: 36px;
+      margin-bottom: 20px;
+
+      br {
+        display: none;
+      }
+    }
+
+    &-descr {
+      font-size: 18px;
+      margin-bottom: 24px;
+    }
+
+    &-tags li {
+      min-height: 28px;
+      padding: 5px 12px;
+      font-size: 13px;
+    }
+  }
+}
+
+@include small-tablet {
+  .vac-intro-title {
+    max-width: 370px;
+  }
+
+  .vac-intro-actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 320px;
+
+    .button {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+}
+
+@include mobile {
+  .intro-vacancies {
+    min-height: auto;
+    padding-bottom: 0;
+    padding-top: 100px;
+  }
+
+  .vac-intro {
+    row-gap: 0;
+  }
+
+  .vac-intro-actions {
+    max-width: 100%;
+  }
+
+  .vac-intro-title {
+    font-size: 28px;
+  }
+}
+
+// Vacancies list
+.vac-content {
+  padding-top: 260px;
+
+  &-title {
+    margin-bottom: 24px;
+  }
+
+  &-descr {
+    max-width: 620px;
+    line-height: 140%;
+    font-weight: 500;
+    color: rgba(6, 6, 6, .7);
+  }
+}
+
+.vac-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 255px;
+  padding: 32px;
+  background-color: #fff;
+
+  &-icon {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 45px;
+
+    @media(max-width: 991px) {
+      display: none;
+    }
+  }
+
+  &-title {
+    margin-bottom: 20px;
+    font-size: 24px;
+    line-height: 130%;
+    font-weight: 500;
+  }
+
+  &-text {
+    font-size: 18px;
+    line-height: 150%;
+    font-weight: 500;
+    color: rgba(6, 6, 6, .7);
+
+    @media(max-width: 991px) {
+      font-size: 16px;
+    }
+
+    strong {
+      color: var(--black);
+      font-weight: 600;
+    }
+  }
+
+  &-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 50px;
+
+    @media(max-width: 1199px) {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: 16px;
+    }
+
+    @media(max-width: 575px) {
+      row-gap: 50px;
+    }
+  }
+
+  &-exp {
+    font-size: 18px;
+    font-weight: 500;
+  }
+}
+
+@include big-desktop {
+  .vac-content {
+    padding-top: 260px;
+  }
+}
+
+@include high-tablet {
+  .vac-content {
+    padding-top: 65px;
+  }
+
+  .vac-card {
+    min-height: 0;
+    padding: 24px;
+  }
+}
+
+@include small-tablet {
+  .vac-content {
+    padding-top: 65px;
+
+    &-title br {
+      display: none;
+    }
+  }
+
+  .vac-card {
+    &-footer {
+      flex-wrap: wrap;
+    }
+
+    .button {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+}

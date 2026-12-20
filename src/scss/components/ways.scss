@@ -1,0 +1,197 @@
+.ways {
+  .sectDescr {
+    max-width: 950px;
+    font-size: 32px;
+    line-height: 140%;
+    font-weight: 500;
+
+    @media(max-width: 1500px) {
+      font-size: 26px;
+    }
+  }
+  .sect-name--gray {
+    @media(max-width: 991px){
+      color: rgba(255, 255, 255, 0.4);
+    }
+  }
+
+  &-grid {
+    margin-bottom: 95px;
+  }
+
+  &-card {
+    padding: 32px 40px 32px 28px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 464px;
+    @media(max-width: 1500px){
+      min-height: 400px;
+    }
+
+
+    &-title {
+      font-weight: 500;
+      font-size: 28px;
+      line-height: 110%;
+      margin-bottom: 20px;
+    }
+
+    &-descr {
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 150%;
+      @media(max-width: 1400px){
+        font-size: 18px;
+      }
+    }
+
+    &-icon {
+      margin-bottom: 160px;
+      width: 24px;
+      height: 24px;
+      @media(max-width: 1400px){
+        margin-bottom: 120px;
+      }
+    }
+
+    .button {
+      margin-top: 32px;
+    }
+  }
+}
+
+// Адаптив ways
+@media (max-width: 1199px) {
+  .ways {
+    .sectDescr {
+      font-size: 26px;
+    }
+
+    .ways-grid {
+      margin-bottom: 60px;
+
+      >.col-xl-4 {
+        grid-column: span 4;
+      }
+
+      >.col-xl-8 {
+        grid-column: span 8;
+      }
+    }
+
+    .sect-cards-mb {
+      column-gap: 24px;
+
+      >div {
+        grid-column: span 6;
+      }
+
+      >div:not(:has(*)) {
+        display: none;
+      }
+    }
+  }
+
+  .ways-card {
+    padding: 28px 24px;
+    min-height: 380px;
+
+    &-icon {
+      margin-bottom: 80px;
+    }
+
+    &-descr {
+      font-size: 18px;
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .ways {
+    .sect-name {
+      font-size: 14px;
+      line-height: 120%;
+    }
+
+    .sectDescr {
+      font-size: 20px;
+      line-height: 140%;
+
+      &.mb-35 {
+        margin-bottom: 20px;
+      }
+    }
+
+    .ways-grid {
+      margin-bottom: 24px;
+
+      >div,
+      >.col-xl-4,
+      >.col-xl-8 {
+        grid-column: span 12;
+      }
+
+      .button {
+        width: 100%;
+        justify-content: space-between;
+
+        svg {
+          width: 24px;
+          height: 24px;
+        }
+      }
+    }
+
+    .sect-cards-mb {
+      gap: 12px;
+      margin-bottom: 0;
+
+      >div {
+        grid-column: span 12;
+      }
+
+      >div:not(:has(*)) {
+        display: none;
+      }
+    }
+  }
+
+  .ways-card {
+    padding: 20px;
+    min-height: 350px;
+
+    &-icon {
+      width: 16px;
+      height: 16px;
+      margin-bottom: 24px;
+    }
+
+    &-title {
+      margin-bottom: 12px;
+    }
+
+    &-descr {
+      font-size: 16px;
+      line-height: 140%;
+    }
+
+    .button {
+      margin-top: 12px;
+      width: 100%;
+      justify-content: space-between;
+
+      svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .ways-card {
+    padding: 20px 16px;
+  }
+}

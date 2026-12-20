@@ -1,0 +1,85 @@
+.solutions {
+  .ways-card {
+    transition: background-color .2s linear;
+
+    &:hover {
+      background-color: var(--dark-green) !important;
+
+      .ways-card-title,
+      .ways-card-descr {
+        color: #fff;
+      }
+
+      .ways-card-icon {
+        fill: #fff;
+      }
+    }
+  }
+}
+
+// Адаптив solutions
+@media (max-width: 1199px) {
+  .solutions {
+    .grid>.col-xl-4 {
+      grid-column: span 4;
+    }
+
+    .mb-95 {
+      margin-bottom: 60px;
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .solutions {
+    .grid {
+      gap: 16px;
+    }
+
+    .grid>.col-xl-4 {
+      grid-column: span 6;
+    }
+
+    .mb-95 {
+      margin-bottom: 40px;
+    }
+
+    .ways-card {
+      &-title {
+        margin-bottom: 10px;
+        font-size: 22px;
+        line-height: 130%;
+      }
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .solutions {
+    .grid {
+      gap: 12px;
+    }
+
+    .grid>.col-xl-4 {
+      grid-column: span 12;
+    }
+
+    .mb-95 {
+      margin-bottom: 55px;
+    }
+
+    .ways-card {
+      padding: 20px 20px;
+      min-height: auto;
+
+      &-icon,
+      &-descr {
+        display: none;
+      }
+      &-title {
+        margin-bottom: 0;    
+      }
+
+    }
+  }
+}

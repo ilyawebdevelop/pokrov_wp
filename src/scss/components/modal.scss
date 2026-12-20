@@ -1,0 +1,24 @@
+// modal
+.modal {
+  display: none;
+  color: var(--main-color);
+  width: 700px;
+  &-header {
+    padding: 45px;
+    padding-bottom: 25px;
+    border-bottom: none;
+  }
+
+  &-body {
+    padding: 45px;
+    padding-top: 0;
+  }
+
+  &-title {
+    font-size: 23px;
+  }
+  .f-button.is-close-btn {
+right: 0;
+  }
+}
+

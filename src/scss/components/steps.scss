@@ -1,0 +1,287 @@
+.steps {
+  padding-top: 260px;
+
+  &Grid {
+    display: flex;
+    flex-direction: column;
+    row-gap: 150px;
+    @media(max-width: 1400px){
+      row-gap: 100px;
+    }
+  }
+
+  &Card {
+    background-color: #fff;
+    padding: 40px 40px 32px 32px;
+    max-width: 460px;
+
+    &:nth-child(even) {
+      margin-left: auto;
+    }
+
+    .button {
+      margin-top: 32px;
+      @media(max-width: 575px){
+        justify-content: space-between;
+      }
+    }
+
+    &Count {
+      font-weight: 500;
+      font-size: 56px;
+      line-height: 115%;
+      color: rgba(6, 6, 6, 0.25);
+      margin-bottom: 65px;
+    }
+
+    &Title {
+      font-weight: 500;
+      font-size: 28px;
+      line-height: 115%;
+      margin-bottom: 15px;
+
+      span {
+        color: var(--green);
+      }
+    }
+
+    &Descr {
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 150%;
+    }
+  }
+}
+
+.steps-sticky {
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+}
+
+.stepsImageDescr {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 140%;
+  position: absolute;
+  bottom: 80px;
+  left: 0;
+  span {
+    color: #fff;
+  }
+}
+.stepsImageWrap{
+  &::before {
+    content: '';
+    display: block;
+    width: 100%;
+    position: absolute;
+    height: 50%;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(0deg, #060606 0%, rgba(6, 6, 6, 0) 100%);
+  }
+}
+.bankrot-steps-baner {
+  padding: 28px 25px 24px 24px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  min-height: unset;
+  margin-bottom: 250px;
+  @media(max-width: 1400px){
+    margin-bottom: 100px;
+  }
+  @media(max-width: 991px){
+    margin-bottom: 64px;
+  }
+}
+.steps{
+  .why-card-descr {
+    max-width: 590px;
+  }
+  .why-card-title{
+    max-width: 400px;
+  }
+  .why-card-icon {
+    margin-bottom: 46px;
+  }
+}
+.bankrot-steps{
+  padding-top: 120px;
+  @media(max-width: 991px){
+    padding-top: 65px;
+  }
+}
+.procedure {
+  border-bottom: 4px solid #fff;
+}
+.about-steps{
+  .h2 {
+    max-width: 670px;
+  }
+  .sectDescr{
+    max-width: 930px;
+  }
+  .sect-name--gray {
+    @media(max-width: 991px){
+      color: rgba(255, 255, 255, 0.4);
+    }
+  }
+  .sect-cards-mb {
+    @media(max-width: 1199px){
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Адаптив steps
+@media (max-width: 1199px) {
+  .steps:not(.bankrot-steps) {
+    padding-top: 120px;
+  }
+
+  .steps {
+    .steps-sticky {
+      order: 2;
+      position: static;
+      height: auto;
+      margin-top: 80px;
+    }
+
+    .mt-150 {
+      margin-top: 60px;
+    }
+
+    .mb-35 {
+      margin-bottom: 24px;
+    }
+
+    &Grid {
+      row-gap: 80px;
+    }
+
+    &Card {
+      padding: 32px 28px 28px;
+
+      &Count {
+        font-size: 48px;
+        margin-bottom: 40px;
+      }
+
+      &Title {
+        font-size: 26px;
+      }
+
+      &Descr {
+        font-size: 20px;
+      }
+    }
+  }
+
+  .stepsImageDescr {
+    font-size: 26px;
+    bottom: 40px;
+  }
+}
+
+@media (max-width: 991px) {
+  .steps:not(.bankrot-steps) {
+    padding-top: 64px;
+  }
+
+  .steps {
+    .steps-sticky {
+      margin-top: 48px;
+    }
+
+    .mt-150 {
+      margin-top: 24px;
+    }
+
+    .mb-35 {
+      margin-bottom: 24px;
+    }
+
+    &Grid {
+      row-gap: 16px;
+    }
+
+    &Card {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: none;
+      margin-left: 0;
+      padding: 24px 20px;
+
+      &:nth-child(even) {
+        margin-left: 0;
+      }
+
+      &:not(:has(.button)) {
+        min-height: 420px;
+      }
+
+      &Count {
+        font-size: 44px;
+        line-height: 1;
+        margin-bottom: 24px;
+      }
+
+      &Title {
+        font-size: 24px;
+        margin-top: auto;
+        margin-bottom: 12px;
+      }
+
+      &Descr {
+        font-size: 16px;
+      }
+
+      .button {
+        margin-top: 24px;
+        width: 100%;
+      }
+    }
+  }
+
+  .stepsImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 0.7;
+    object-fit: cover;
+    object-position: center 20%;
+    max-height: 620px;
+  }
+
+  .stepsImageDescr {
+    right: 0;
+    left: 0;
+    bottom: 24px;
+    font-size: 22px;
+    line-height: 140%;
+  }
+}
+
+@media (max-width: 575px) {
+  .steps {
+    &Grid {
+      row-gap: 12px;
+    }
+
+    &Card {
+      padding: 24px 20px 20px;
+
+      &:not(:has(.button)) {
+        min-height: 360px;
+      }
+    }
+  }
+
+  .stepsImage {
+    max-height: 520px;
+  }
+}

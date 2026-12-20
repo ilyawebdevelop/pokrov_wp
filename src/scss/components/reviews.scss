@@ -1,0 +1,477 @@
+.reviews {
+  &Slider {
+    overflow: visible;
+    margin-bottom: 42px;
+
+    @media(max-width: 991px) {
+      margin-bottom: 12px;
+    }
+
+    .navArrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+
+      &Prev {
+        left: -24px;
+
+        @media(max-width: 991px) {
+          left: -12px;
+        }
+      }
+
+      &Next {
+        right: -24px;
+
+        @media(max-width: 991px) {
+          right: -12px;
+        }
+      }
+    }
+  }
+
+  &Slide {
+    @media(max-width: 575px) {
+      width: 325px;
+    }
+  }
+
+  &About {
+    background: #fff;
+    padding: 40px 32px 32px;
+
+    @media(max-width: 991px) {
+      background-color: #f5f5f5;
+      padding: 20px;
+    }
+
+    &Descr {
+      max-width: 550px;
+
+      @media(max-width: 1199px) {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+    }
+
+    &L {
+      border-right: 1px solid #f5f5f5;
+
+      @media(max-width: 1199px) {
+        order: 2;
+      }
+
+      .button {
+        @media(max-width: 1199px) {
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
+    }
+
+    &R {
+      padding-left: 32px;
+
+      @media(max-width: 1199px) {
+        padding-left: 0;
+        margin-bottom: 40px;
+      }
+
+      @media(max-width: 991px) {
+        margin-bottom: 20px;
+      }
+      &.mb-0 {
+        margin-bottom: 0;
+      }
+    }
+
+    &Stat {
+      ul {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+
+        @media(max-width: 991px) {
+          column-gap: 12px;
+        }
+
+        li {
+          grid-column: 4 span;
+
+          @media(max-width: 1199px) {
+            display: flex;
+            flex-direction: column;
+          }
+
+          @media(max-width: 991px) {
+            border-top: 1px solid #e9e9e9;
+          }
+
+          @media(max-width: 575px) {
+            align-items: flex-start;
+          }
+        }
+      }
+    }
+
+    &Num {
+      font-weight: 500;
+      font-size: 56px;
+      text-align: center;
+
+      @media(max-width: 1199px) {
+        order: 2;
+        line-height: normal;
+        font-size: 28px;
+        margin-top: 10px;
+      }
+    }
+
+    &Logo {
+      display: flex;
+      justify-content: center;
+      padding-top: 35px;
+      margin-top: 35px;
+      border-top: 1px solid #f5f5f5;
+
+      @media(max-width: 991px) {
+        padding-top: 16px;
+        margin-top: 0;
+        border-top: none;
+      }
+
+      &:hover {
+        opacity: .75;
+      }
+
+      img {
+        width: 106px;
+
+        @media(max-width: 991px) {
+          max-width: 62px;
+          max-height: 20px;
+          height: 20px;
+        }
+      }
+    }
+
+    &Stars {
+      display: flex;
+      justify-content: center;
+      column-gap: 0px;
+      margin-top: 24px;
+
+      @media(max-width: 1199px) {
+        order: 3;
+        margin-top: 10px;
+      }
+
+      &.star_1 {
+        svg {
+
+          &:nth-child(1) {
+            fill: #DEA251;
+          }
+
+          &:nth-child(2),
+          &:nth-child(3),
+          &:nth-child(4),
+          &:nth-child(5) {
+            fill: rgba($color: #DEA251, $alpha: .4);
+          }
+        }
+      }
+
+      &.star_2 {
+        svg {
+
+          &:nth-child(1),
+          &:nth-child(2) {
+            fill: #DEA251;
+          }
+
+          &:nth-child(3),
+          &:nth-child(4),
+          &:nth-child(5) {
+            fill: rgba($color: #DEA251, $alpha: .4);
+          }
+        }
+      }
+
+      &.star_3 {
+        svg {
+
+          &:nth-child(1),
+          &:nth-child(2),
+          &:nth-child(3) {
+            fill: #DEA251;
+          }
+
+          &:nth-child(4),
+          &:nth-child(5) {
+            fill: rgba($color: #DEA251, $alpha: .4);
+          }
+        }
+      }
+
+      &.star_4 {
+        svg {
+
+          &:nth-child(1),
+          &:nth-child(2),
+          &:nth-child(3),
+          &:nth-child(4) {
+            fill: #DEA251;
+          }
+
+          &:nth-child(5) {
+            fill: rgba($color: #DEA251, $alpha: .4);
+          }
+        }
+      }
+
+      &.star_5 {
+        svg {
+
+          &:nth-child(1),
+          &:nth-child(2),
+          &:nth-child(3),
+          &:nth-child(4),
+          &:nth-child(5) {
+            fill: #DEA251;
+          }
+        }
+      }
+
+      svg {
+        width: 24px;
+        height: 24px;
+
+        @media(max-width: 1199px) {
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+  }
+
+  &Card {
+    background: #fff;
+
+    @media(max-width: 991px) {
+      background-color: #f5f5f5;
+    }
+
+    &.text-card {
+      padding: 32px;
+
+      @media(max-width: 1199px) {
+        padding: 20px;
+      }
+      .reviewsAboutStars {
+        order: 0;
+      }
+    }
+  }
+}
+
+.reviews-video-card {
+  display: flex;
+  padding: 8px 0 8px 8px;
+
+  @media(max-width: 1199px) {
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .fz-16 {
+    @media(max-width: 1400px) {
+      font-size: 15px;
+    }
+  }
+}
+
+.reviews-video-card-image-wrap {
+  position: relative;
+  flex-shrink: 0;
+
+  &:hover {
+    .play-btn {
+      svg {
+        transform: scale(1.2);
+      }
+    }
+  }
+
+  .play-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    right: 0;
+    margin: auto;
+    background-color: #fff;
+  }
+}
+
+.reviews-video-card-image {
+  width: 210px;
+  height: 312px;
+  object-fit: cover;
+  min-height: 100%;
+
+  @media(max-width: 1400px) {
+    width: 170px;
+    height: 250px;
+  }
+
+  @media(max-width: 1199px) {
+    width: 100%;
+    object-position: top;
+  }
+  @media(max-width: 575px){
+    height: 300px;
+  }
+}
+
+.reviews-video-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  row-gap: 20px;
+  padding-left: 24px;
+  padding-top: 24px;
+  padding-bottom: 12px;
+  padding-right: 24px;
+
+  @media(max-width: 1400px) {
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 20px;
+  }
+
+  @media(max-width: 1199px) {
+    padding-bottom: 20px;
+    row-gap: 8px;
+  }
+}
+
+.reviews-card-title {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 140%;
+
+  @media(max-width: 1400px) {
+    font-size: 18px;
+  }
+}
+
+.reviewsCardStarsWrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 20px;
+  margin-top: auto;
+
+  .reviewsAboutStars {
+    margin-top: 0;
+  }
+}
+
+.reviewsCard {
+  .js-show-more {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 140%;
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+
+    @media(max-width: 1400px) {
+      font-size: 15px;
+    }
+  }
+
+  .cardText .content {
+    margin-bottom: 16px;
+    color: rgba(6, 6, 6, 0.7);
+
+    @media(max-width: 1400px) {
+      font-size: 15px;
+    }
+
+    &--hidden {
+      overflow: hidden;
+      -webkit-line-clamp: 3;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+    }
+  }
+
+  &.text-card {
+    display: flex;
+    flex-direction: column;
+
+    .cardText {
+      margin-bottom: 24px;
+    }
+  }
+}
+
+.reviewsSlide {
+  height: auto;
+
+  .reviewsCard {
+    height: 100%;
+  }
+}
+
+.reviewsNav {
+  ul {
+    display: flex;
+    column-gap: 12px;
+    row-gap: 12px;
+    flex-wrap: wrap;
+    @media(max-width: 767px){
+      flex-wrap: nowrap;
+      overflow-x: scroll;
+      column-gap: 8px;
+    }
+
+    li {
+      &.active {
+        order: -1;
+      }
+      a {
+        background-color: #fff;
+        font-size: 16px;
+        font-weight: 500;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-left: 16px;
+        padding-right: 16px;
+        white-space: nowrap;
+
+        &:hover {
+          background-color: var(--green);
+          color: #fff;
+        }
+      }
+
+      &.active {
+        a {
+          background-color: var(--main-color);
+          color: #fff;
+        }
+      }
+    }
+  }
+}
+
+.grid {
+  .reviewsCard {
+    height: 100%;
+  }
+}

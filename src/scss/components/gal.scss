@@ -1,0 +1,87 @@
+.about-gal {
+  overflow: hidden;
+
+  @media(max-width: 1199px) {
+    background-color: #f5f5f5;
+  }
+
+  .h2 {
+    max-width: 710px;
+  }
+
+  .sectDescr {
+    max-width: 670px;
+  }
+}
+
+.galSlider {
+  overflow: visible;
+  @media(max-width: 1199px){
+    margin-bottom: 8px;
+  }
+
+  &:nth-child(1) {
+    .swiper-slide {
+      img {
+        height: 638px;
+
+        @media(max-width: 1500px) {
+          height: 450px;
+        }
+
+        @media(max-width: 991px) {
+          height: 180px;
+        }
+      }
+    }
+  }
+
+  &:nth-child(2) {
+    .swiper-slide {
+      img {
+        height: 480px;
+
+        @media(max-width: 1500px) {
+          height: 400px;
+        }
+
+        @media(max-width: 991px) {
+          height: 180px;
+        }
+      }
+    }
+  }
+
+  &:nth-child(3) {
+    .swiper-slide {
+      img {
+        height: 360px;
+
+        @media(max-width: 1500px) {
+          height: 300px;
+        }
+
+        @media(max-width: 991px) {
+          height: 180px;
+        }
+      }
+    }
+  }
+
+  .swiper-slide {
+    width: auto;
+    display: flex;
+    max-width: calc(100% - 50px);
+    transition: filter .2s linear;
+    filter: grayscale(1);
+
+    &:hover {
+      filter: grayscale(0);
+    }
+
+    img {
+      width: 100%;
+      object-fit: cover;
+    }
+  }
+}
