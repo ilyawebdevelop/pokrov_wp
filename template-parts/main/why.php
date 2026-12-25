@@ -6,13 +6,14 @@
  */
 
 $pokrov_icons       = pokrov_asset( 'img/icons/icons.svg' );
-$pokrov_bg_id       = (int) pokrov_post_meta( 'main_why_bg' );
+$pokrov_post_id     = pokrov_front_page_id();
+$pokrov_bg_id       = (int) pokrov_post_meta( 'main_why_bg', 0, $pokrov_post_id );
 $pokrov_bg_url      = $pokrov_bg_id ? wp_get_attachment_image_url( $pokrov_bg_id, 'full' ) : '';
-$pokrov_bg_sm_id    = (int) pokrov_post_meta( 'main_why_bg_sm' );
+$pokrov_bg_sm_id    = (int) pokrov_post_meta( 'main_why_bg_sm', 0, $pokrov_post_id );
 $pokrov_bg_sm_url   = $pokrov_bg_sm_id ? wp_get_attachment_image_url( $pokrov_bg_sm_id, 'full' ) : '';
-$pokrov_label       = pokrov_post_meta( 'main_why_label' );
-$pokrov_title       = pokrov_post_meta( 'main_why_title' );
-$pokrov_cards       = pokrov_post_meta( 'main_why_cards' );
+$pokrov_label       = pokrov_post_meta( 'main_why_label', '', $pokrov_post_id );
+$pokrov_title       = pokrov_post_meta( 'main_why_title', '', $pokrov_post_id );
+$pokrov_cards       = pokrov_post_meta( 'main_why_cards', array(), $pokrov_post_id );
 
 if ( ! is_array( $pokrov_cards ) ) {
 	$pokrov_cards = array();

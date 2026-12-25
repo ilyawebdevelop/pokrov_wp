@@ -203,6 +203,23 @@ if ( ! function_exists( 'pokrov_post_meta' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'pokrov_front_page_id' ) ) :
+	/**
+	 * Get front page ID. Used by shared blocks that pull content from the main page.
+	 *
+	 * @return int
+	 */
+	function pokrov_front_page_id() {
+		if ( is_front_page() ) {
+			return (int) get_the_ID();
+		}
+
+		$page_on_front = (int) get_option( 'page_on_front' );
+
+		return $page_on_front ? $page_on_front : (int) get_the_ID();
+	}
+endif;
+
 if ( ! function_exists( 'pokrov_image' ) ) :
 	/**
 	 * Render attachment image from Carbon Fields image field (attachment ID).

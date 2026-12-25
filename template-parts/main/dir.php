@@ -6,12 +6,13 @@
  */
 
 $pokrov_icons         = pokrov_asset( 'img/icons/icons.svg' );
-$pokrov_dir_image_id  = (int) pokrov_post_meta( 'main_dir_image' );
-$pokrov_dir_image_sm  = (int) pokrov_post_meta( 'main_dir_image_sm' );
-$pokrov_label         = pokrov_post_meta( 'main_dir_label' );
-$pokrov_name          = pokrov_post_meta( 'main_dir_name' );
-$pokrov_quote         = pokrov_post_meta( 'main_dir_quote' );
-$pokrov_video_link    = pokrov_post_meta( 'main_dir_video_link' );
+$pokrov_post_id       = pokrov_front_page_id();
+$pokrov_dir_image_id  = (int) pokrov_post_meta( 'main_dir_image', 0, $pokrov_post_id );
+$pokrov_dir_image_sm  = (int) pokrov_post_meta( 'main_dir_image_sm', 0, $pokrov_post_id );
+$pokrov_label         = pokrov_post_meta( 'main_dir_label', '', $pokrov_post_id );
+$pokrov_name          = pokrov_post_meta( 'main_dir_name', '', $pokrov_post_id );
+$pokrov_quote         = pokrov_post_meta( 'main_dir_quote', '', $pokrov_post_id );
+$pokrov_video_link    = pokrov_post_meta( 'main_dir_video_link', '', $pokrov_post_id );
 ?>
 <section class="dir sect-p relative">
   <?php if ( $pokrov_dir_image_id ) : ?>

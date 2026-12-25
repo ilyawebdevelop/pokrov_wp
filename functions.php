@@ -135,6 +135,15 @@ function pokrov_widgets_init() {
 }
 add_action( 'widgets_init', 'pokrov_widgets_init' );
 
+add_filter('upload_mimes', 'svg_upload_allow');
+
+# Добавляет SVG в список разрешенных для загрузки файлов.
+function svg_upload_allow($mimes)
+{
+	$mimes['svg']  = 'image/svg+xml';
+	return $mimes;
+}
+
 /**
  * Enqueue scripts and styles.
  */
@@ -150,6 +159,16 @@ function pokrov_scripts() {
 	wp_style_add_data( 'pokrov-style', 'rtl', 'replace' );
 
 	wp_enqueue_script( 'pokrov-script', get_template_directory_uri() . '/assets/js/script.js', array(), _S_VERSION, true );
+
+	if ( is_page_template( 'page-portfolio.php' ) ) {
+		wp_enqueue_script(
+			'pokrov-portfolio-load-more',
+			get_template_directory_uri() . '/assets/js/portfolio-load-more.js',
+			array(),
+			_S_VERSION,
+			true
+		);
+	}
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
